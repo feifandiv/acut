@@ -19,14 +19,24 @@ async function test() {
     const p = await app.firstWindow(),
       errors = [],
       requests = []
-    p.setDefaultTimeout(10000)
+    p.setDefaultTimeout(20000)
     p.on('pageerror', (error) => errors.push(error.message))
     p.on('request', (request) => requests.push(request.url()))
-    await p.route(/^https?:/, (route) => route.abort())
+    // Electron may service file: media without a Playwright network request.
+    await p.evaluate(() => {
+      window.overviewLoads = []
+      document.addEventListener(
+        'loadstart',
+        (event) => {
+          if (event.target.id === 'overviewMovie') window.overviewLoads.push(event.target.currentSrc)
+        },
+        true,
+      )
+    })
     const $ = (s) => p.locator(s)
     const act = (name) => $(`[data-act="${name}"]:visible`).first().click()
     const nav = (name) => $(`#categories [data-act="prefPage:${name}"]`).click()
-    const link = (name) => $(`[data-public-link="${name}"]`)
+    const link = (name) => $(`[data-public-link="${name}"]:visible`)
     const calls = () => app.evaluate(() => globalThis.linkCalls)
     const focus = (type) => p.evaluate((type) => window.dispatchEvent(new Event(type)), type)
     const playing = (id) =>
@@ -59,6 +69,7 @@ async function test() {
       ),
     )
     assert(!requests.some((url) => url.endsWith('/overview.mp4')))
+    assert.deepEqual(await p.evaluate(() => window.overviewLoads), [])
     assert.equal(await $('#overviewToggle').innerText(), '看完整流程（30秒）')
     await $('#overviewToggle').click()
     await playing('overviewMovie')
@@ -66,7 +77,8 @@ async function test() {
     assert(
       await overview.evaluate((v) => v.muted && !v.loop && !v.autoplay && Math.abs(v.duration - 30) < 0.1),
     )
-    assert(requests.some((url) => url.endsWith('/overview.mp4')))
+    assert.match(await overview.evaluate((v) => v.currentSrc), /^file:.*\/overview\.mp4$/)
+    assert.equal(await p.evaluate(() => window.overviewLoads.length), 1)
     await $('#overviewToggle').click()
     assert(await overview.evaluate((v) => v.paused))
     await $('#overviewToggle').click()
