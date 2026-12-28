@@ -12,9 +12,7 @@ const runtime = [
   'THIRD_PARTY_NOTICES.md',
   ...under(
     'licenses',
-    `Electron-LICENSE Feather-MIT.txt GPL-2.0.txt LGPL-2.1.txt runtime.txt Node-LICENSE
-    imageio-ffmpeg-BSD.txt libass-0.17.1.txt fribidi-1.0.13.txt harfbuzz-9.0.0.txt
-    libvpx-1.14.0.txt libvpx-patents-1.14.0.txt`,
+    'Electron-LICENSE Feather-MIT.txt GPL-2.0.txt LGPL-2.1.txt runtime.txt Node-LICENSE media-licenses.txt',
   ),
   ...under(
     'desktop',

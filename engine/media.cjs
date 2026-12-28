@@ -3,34 +3,42 @@ const fs = require('node:fs'),
   cp = require('node:child_process'),
   crypto = require('node:crypto'),
   os = require('node:os')
-function resolveFFmpeg() {
-  const bundled = path.resolve(__dirname, '../../ffmpeg')
-  if (path.basename(path.dirname(bundled)) === 'Resources' && fs.existsSync(bundled)) return bundled
-  const specified = process.env.ACUT_FFMPEG
+function executable(file, bundled = false) {
+  if (!path.isAbsolute(file)) return false
+  try {
+    fs.accessSync(file, fs.constants.X_OK)
+    return (bundled ? fs.lstatSync(file) : fs.statSync(file)).isFile()
+  } catch {
+    return false
+  }
+}
+function resolveTool(name) {
+  // Also works in CLI/MCP workers running with ELECTRON_RUN_AS_NODE.
+  const resources = path.resolve(__dirname, '../..')
+  if (path.basename(resources) === 'Resources' && path.basename(path.dirname(__dirname)) === 'app') {
+    const bundled = path.join(resources, name)
+    if (!executable(bundled, true)) throw Error(`应用内的 ${name} 缺失或不可用，请重新安装 Acut`)
+    return bundled
+  }
+  const key = `ACUT_${name.toUpperCase()}`
+  const specified = process.env[key]
   if (specified) {
-    if (!path.isAbsolute(specified) || !fs.statSync(specified).isFile())
-      throw Error('ACUT_FFMPEG 需要可执行文件的绝对路径')
-    fs.accessSync(specified, fs.constants.X_OK)
+    if (!executable(specified)) throw Error(`${key} 需要可执行文件的绝对路径`)
     return specified
   }
   const dirs = [
+    ...(process.env.PATH || '').split(path.delimiter),
     path.join(os.homedir(), '.local/bin'),
     '/opt/homebrew/bin',
-    ...(process.env.PATH || '').split(path.delimiter),
   ]
   for (const dir of dirs.filter(path.isAbsolute)) {
-    const file = path.join(dir, 'ffmpeg')
-    try {
-      fs.accessSync(file, fs.constants.X_OK)
-      if (fs.statSync(file).isFile()) return file
-    } catch {
-      /* Try the next location. */
-    }
+    const file = path.join(dir, name)
+    if (executable(file)) return file
   }
-  return 'ffmpeg'
+  throw Error(`找不到 ${name}，请设置 ${key} 为可执行文件的绝对路径`)
 }
-const ffmpeg = resolveFFmpeg()
-const ffprobe = require.resolve('@ffprobe-installer/darwin-arm64/ffprobe')
+const ffmpeg = resolveTool('ffmpeg')
+const ffprobe = resolveTool('ffprobe')
 const hash = (data) => crypto.createHash('sha256').update(JSON.stringify(data)).digest('hex')
 function guard(ok, error) {
   if (!ok) throw Error(error)

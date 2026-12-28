@@ -55,7 +55,7 @@ Reports embed images. Handoff instructions and manifests can reveal paths, frame
 
 ## Build and test
 
-Use an Apple silicon Mac, **Node.js 24** with npm, Xcode Command Line Tools including Swift, and an arm64 FFmpeg with `libass` and `libx264`. Node.js 20 lacks the required `node:sqlite`. Install FFmpeg on your `PATH` or point `ACUT_FFMPEG` at its absolute executable path. npm installs the arm64 ffprobe dependency.
+Use an Apple silicon Mac, **Node.js 24** with npm, Xcode Command Line Tools including Swift, and arm64 `ffmpeg` (with `libass` and `libx264`) and `ffprobe`. Node.js 20 lacks the required `node:sqlite`. Put both programs on `PATH` or set `ACUT_FFMPEG` and `ACUT_FFPROBE` to their absolute paths. The Mac app bundles both; end users do not need to install them. See [media build instructions](tools/media/README.md).
 
 ```sh
 npm ci
@@ -78,4 +78,4 @@ Use [Issues](https://github.com/feifandiv/acut/issues) for reproducible bugs and
 
 ## Licensing
 
-Acut's own code is [MIT licensed](LICENSE) by feifandiv. That license does not relicense dependencies, bundled binaries or the author's contact QR code. The packaged FFmpeg is GPL-enabled; ffprobe has its own LGPL terms. Review [third-party notices](THIRD_PARTY_NOTICES.md) and [license texts](licenses/) before redistributing binaries. [Changelog](CHANGELOG.md).
+Acut's own code is [MIT licensed](LICENSE) by feifandiv. That license does not relicense dependencies, bundled binaries or the author's contact QR code. Both standalone media programs use the same GPL-enabled FFmpeg build. Look for `Acut-1.0.6-media-source.tar.gz` alongside the Mac ZIP in the same release for the exact source archives, build and relinking instructions. Review [third-party notices](THIRD_PARTY_NOTICES.md) and [license texts](licenses/) before redistributing binaries. [Changelog](CHANGELOG.md).

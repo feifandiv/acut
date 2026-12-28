@@ -1,74 +1,66 @@
 # Acut 1.0.6 · 第三方声明 / Third-party notices
 
-本清单对应 macOS arm64 本机候选。Acut 的 [MIT 许可](LICENSE) 仅适用于自研代码。第三方组件受各自许可约束；保留其版权、授权与免责条款。
+Acut 的 [MIT 许可](LICENSE) 仅适用于自研代码。第三方组件受各自许可约束。下列内容对应本版本的官方候选构建，非官方或自行更换工具的构建可能不同。
 
-**此候选不用于公开分发。** 尚未取得和核验下列媒体程序的完整对应源码。上游源码链接不等于这两个二进制的完整对应源码，也不是书面供源承诺。此清单不替代法律意见。
+## 独立媒体程序 / Standalone media programs
 
-**Local candidate only.** The MIT license for Acut does not cover third-party components. Do not publish this binary bundle before verifying and providing complete corresponding source and the required notices.
+Acut 以子进程调用 `Contents/Resources/ffmpeg` 与 `Contents/Resources/ffprobe`。两者从同一份 FFmpeg 7.1.6 源码启用 GPL 编译，均按 [GNU GPL v2 或后续版本](licenses/GPL-2.0.txt) 提供，不作任何担保。静态链接的 [GNU FriBidi 适用 LGPL v2.1 或后续版本](licenses/LGPL-2.1.txt)。[媒体组件许可与署名](licenses/media-licenses.txt)含版权人、许可条件、免责声明和附加条款。软件许可不代表另外授予第三方专利权。
 
-## 独立媒体程序
+**取得对应源码：** 发布时，从 GitHub 上 feifandiv/acut 的 v1.0.6 Release 下载与 Mac ZIP 并列的 `Acut-1.0.6-media-source.tar.gz`，按同页 `SHA256SUMS` 校验。它不是 GitHub 自动生成的应用源码 ZIP。媒体源码包应与安装包同时提供，包含 `upstream/` 中七个未改动的原始归档及 `sources.lock`、`build.sh`、`README.md`。按其中说明可修改库、重新编译并重新链接程序，允许为调试这些修改而逆向工程。此说明本身不表示已经发布。
 
-Acut 通过子进程调用两个命令行程序。下列版本、版权、配置和库版本来自各自的 `-version`，只隐去构建机的安装前缀；许可按 `-hide_banner -L` 核对。摘要对应 Acut 签名前的输入文件，不是签名后文件或压缩包的摘要。
+Both standalone tools are built from FFmpeg 7.1.6 under GPL-2.0-or-later, with no warranty. They use GNU FriBidi under LGPL-2.1-or-later. On release, get `Acut-1.0.6-media-source.tar.gz` alongside the Mac ZIP in the same feifandiv/acut v1.0.6 GitHub Release and verify against SHA256SUMS. The archive includes the unmodified upstream sources, build script, checksums and instructions. You may modify the libraries, rebuild and relink the tools, and reverse engineer for debugging such changes. This is not a release announcement.
 
-### FFmpeg 7.1 · GPL-2.0-or-later
+This software is based in part on the work of the Independent JPEG Group. Acut did not modify FFmpeg's `libavcodec/jfdctfst.c`, `libavcodec/jfdctint_template.c` or `libavcodec/jrevdct.c`.
 
-- 来源：[imageio-ffmpeg 0.6.0](https://pypi.org/project/imageio-ffmpeg/0.6.0/) 中的 `ffmpeg-macos-aarch64-v7.1`，打包为 `Contents/Resources/ffmpeg`。没有打包其 Python 代码；[来源包的 BSD-2-Clause 声明](licenses/imageio-ffmpeg-BSD.txt) 不覆盖 FFmpeg。
-- [GPL v2 正文](licenses/GPL-2.0.txt) · [FFmpeg n7.1](https://github.com/FFmpeg/FFmpeg/tree/n7.1) · [上游源码归档](https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz)。该构建启用了 `--enable-gpl`，不能按默认 LGPL 构建处理。
+### 媒体源码清单
 
-签名前 SHA-256：`6d175a4743ca50256e89a8cdd731100f9cee33bd79aeea46894d209410dc6617`
+| 原始归档 | 署名与许可 | SHA-256 |
+| --- | --- | --- |
+| [FFmpeg 7.1.6](https://ffmpeg.org/releases/ffmpeg-7.1.6.tar.xz) | FFmpeg developers；本次配置 GPL-2.0-or-later，另见 IJG 等声明 | `d1406dea139dba8b99409d78222272fe25fe30cc5dad7e11c70874f45e4ed17f` |
+| [x264 b35605ace3ddf7c1a5d67a2eb553f034aef41d55](https://code.videolan.org/videolan/x264/-/archive/b35605ace3ddf7c1a5d67a2eb553f034aef41d55/x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.gz) | x264 project；GPL-2.0-or-later | `cd71a7515b0e9a012e1ac9b1f8415bebcaf6fc97d4db32286642ac4c0fbe24f9` |
+| [FreeType 2.14.3](https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz) | FreeType Project；本构建选择 GPL-2.0-or-later，部分文件另有许可 | `36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f` |
+| [GNU FriBidi 1.0.18](https://github.com/fribidi/fribidi/releases/download/v1.0.18/fribidi-1.0.18.tar.xz) | Dov Grobgeld、Behdad Esfahbod 等；LGPL-2.1-or-later | `1de5e8073d035388b71d0b2d452b1da1f8caeea8a7702997b401fe1b6250727f` |
+| [HarfBuzz 15.2.0](https://github.com/harfbuzz/harfbuzz/releases/download/15.2.0/harfbuzz-15.2.0.tar.xz) | HarfBuzz authors；Old MIT、MIT、ISC 等 | `e2ec49090744383cdbe7df808c1cedaafba06a97be8dc4211fe546ba585f12cb` |
+| [libass 0.17.5](https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.xz) | libass contributors；ISC，含 BSD-2-Clause 组件 | `2dca25c0e0c837ddf00b52011b3f82cac1e4ddd3ad018227806b0c2288864acc` |
+| [pkgconf 2.3.0](https://distfiles.ariadne.space/pkgconf/pkgconf-2.3.0.tar.xz) | pkgconf authors；ISC 等。仅构建时使用，不随应用分发 | `3a9080ac51d03615e7c1910a0a2a8df08424892b5f13b0628a204d3fcce0ea8b` |
+
+字幕排版使用 [Unicode 数据](https://www.unicode.org/license.txt)，附加条款见媒体许可合订本。macOS 的系统库与框架（包括 zlib、bzip2、iconv、CoreText、AudioToolbox 和 VideoToolbox）由操作系统提供，不随此应用另行分发。两项输入的版本、配置和库版本来自各自的 `-version`，许可由 `-hide_banner -L` 核对。以下是应用打包前两项输入文件的摘要，不是 ZIP 或源码包的摘要。
+
+### ffmpeg
+
+打包前 SHA-256：`0f3a17e8c2675a256672ce618c573b2656fdc30e79a7d6d3e2b98d456696c476`
 
 ```text
-ffmpeg version 7.1 Copyright (c) 2000-2024 the FFmpeg developers
-built with Apple clang version 13.1.6 (clang-1316.0.21.2.5)
-configuration: --prefix=<build-prefix> --extra-cflags=-fno-stack-check --arch=arm64 --cc=/usr/bin/clang --enable-gpl --enable-libvmaf --enable-libopenjpeg --enable-libopus --enable-libmp3lame --enable-libx264 --enable-libx265 --enable-libvpx --enable-libwebp --enable-libass --enable-libfreetype --enable-fontconfig --enable-libtheora --enable-libvorbis --enable-libsnappy --enable-libaom --enable-libvidstab --enable-libzimg --enable-libsvtav1 --enable-libharfbuzz --enable-libkvazaar --pkg-config-flags=--static --enable-ffplay --enable-postproc --enable-neon --enable-runtime-cpudetect --disable-indev=qtkit --disable-indev=x11grab_xcb
+ffmpeg version 7.1.6 Copyright (c) 2000-2026 the FFmpeg developers
+built with Apple clang version 21.0.0 (clang-2100.1.1.101)
+configuration: --prefix=/usr/local --arch=arm64 --cc=clang --disable-autodetect --disable-shared --enable-static --disable-debug --disable-doc --disable-ffplay --disable-network --disable-indevs --enable-indev=lavfi --disable-outdevs --enable-gpl --enable-libx264 --enable-libass --enable-zlib --enable-bzlib --enable-iconv --enable-audiotoolbox --enable-videotoolbox --pkg-config-flags=--static --extra-libs=-lc++
 libavutil      59. 39.100 / 59. 39.100
-libavcodec     61. 19.100 / 61. 19.100
-libavformat    61.  7.100 / 61.  7.100
+libavcodec     61. 19.101 / 61. 19.101
+libavformat    61.  7.103 / 61.  7.103
 libavdevice    61.  3.100 / 61.  3.100
-libavfilter    10.  4.100 / 10.  4.100
+libavfilter    10.  5.100 / 10.  5.100
 libswscale      8.  3.100 /  8.  3.100
 libswresample   5.  3.100 /  5.  3.100
 libpostproc    58.  3.100 / 58.  3.100
 ```
 
-### ffprobe n4.4.1 · LGPL-2.1-or-later
+### ffprobe
 
-- 来源：[Honeyside 的 @ffprobe-installer/darwin-arm64 5.0.1](https://www.npmjs.com/package/@ffprobe-installer/darwin-arm64/v/5.0.1)。安装包元数据标记为 LGPL-2.1，未附许可文本；应用中的文件位于 `Contents/Resources/app/node_modules/@ffprobe-installer/darwin-arm64/ffprobe`。
-- [LGPL v2.1 正文](licenses/LGPL-2.1.txt) · [FFmpeg n4.4.1](https://github.com/FFmpeg/FFmpeg/tree/n4.4.1) · [上游源码归档](https://ffmpeg.org/releases/ffmpeg-4.4.1.tar.xz)。程序自报的 configuration 为空，不能据此确认完整构建选项。
-
-签名前 SHA-256：`c846d5db9d3b5bc33f987725e21f3ea14953931221c191575918e907ad6c18ff`
+打包前 SHA-256：`7c3c4c0cd407038c71faa0581232e57f3bf49f8a93f9357a020348c3ffec7720`
 
 ```text
-ffprobe version n4.4.1 Copyright (c) 2007-2021 the FFmpeg developers
-built with Apple clang version 13.0.0 (clang-1300.0.29.30)
-configuration:
-libavutil      56. 70.100 / 56. 70.100
-libavcodec     58.134.100 / 58.134.100
-libavformat    58. 76.100 / 58. 76.100
-libavdevice    58. 13.100 / 58. 13.100
-libavfilter     7.110.100 /  7.110.100
-libswscale      5.  9.100 /  5.  9.100
-libswresample   3.  9.100 /  3.  9.100
+ffprobe version 7.1.6 Copyright (c) 2007-2026 the FFmpeg developers
+built with Apple clang version 21.0.0 (clang-2100.1.1.101)
+configuration: --prefix=/usr/local --arch=arm64 --cc=clang --disable-autodetect --disable-shared --enable-static --disable-debug --disable-doc --disable-ffplay --disable-network --disable-indevs --enable-indev=lavfi --disable-outdevs --enable-gpl --enable-libx264 --enable-libass --enable-zlib --enable-bzlib --enable-iconv --enable-audiotoolbox --enable-videotoolbox --pkg-config-flags=--static --extra-libs=-lc++
+libavutil      59. 39.100 / 59. 39.100
+libavcodec     61. 19.101 / 61. 19.101
+libavformat    61.  7.103 / 61.  7.103
+libavdevice    61.  3.100 / 61.  3.100
+libavfilter    10.  5.100 / 10.  5.100
+libswscale      8.  3.100 /  8.  3.100
+libswresample   5.  3.100 /  5.  3.100
+libpostproc    58.  3.100 / 58.  3.100
 ```
-
-### FFmpeg 外部库及尚缺的材料
-
-单帧编码信息、码流标记和字幕渲染日志可识别下列版本。版本字符串不是对应源码证明；表中的分支版本仍需核实具体提交、补丁和所有附加条款。
-
-| 项目 | 检测到的版本 | 上游许可线索或已附声明 |
-| --- | --- | --- |
-| [x264](https://www.videolan.org/developers/x264.html) | core 164 r3190 7ed753b | GPL v2 或后续版本 |
-| [x265](https://www.videolan.org/developers/x265.html) | 3.5+115-3cf6c1e53 | GPL v2 或后续版本 |
-| [libaom](https://aomedia.googlesource.com/aom/) | 3.6.0-274-gb7ebfe882 | BSD-2-Clause 与专利声明 |
-| [SVT-AV1](https://gitlab.com/AOMediaCodec/SVT-AV1) | 1.8.0-16-g012190ad | BSD 与专利声明 |
-| [libvpx](https://github.com/webmproject/libvpx/tree/v1.14.0) | 1.14.0 | [BSD-3-Clause](licenses/libvpx-1.14.0.txt) · [专利声明](licenses/libvpx-patents-1.14.0.txt) |
-| [libass](https://github.com/libass/libass/tree/0.17.1) | 0.17.1 | [ISC](licenses/libass-0.17.1.txt) |
-| [FriBidi](https://github.com/fribidi/fribidi/tree/v1.0.13) | 1.0.13 | [LGPL v2.1](licenses/fribidi-1.0.13.txt) |
-| [HarfBuzz](https://github.com/harfbuzz/harfbuzz/tree/9.0.0) | 9.0.0 | [Old MIT 等](licenses/harfbuzz-9.0.0.txt) |
-
-配置还列出 [VMAF](https://github.com/Netflix/vmaf)、[OpenJPEG](https://github.com/uclouvain/openjpeg)、[Opus](https://opus-codec.org/)、[LAME](https://lame.sourceforge.io/)、[WebP](https://developers.google.com/speed/webp)、[FreeType](https://freetype.org/)、[Fontconfig](https://www.fontconfig.org/)、[Theora](https://www.theora.org/)、[Vorbis](https://xiph.org/vorbis/)、[Snappy](https://github.com/google/snappy)、[vid.stab](https://github.com/georgmartius/vid.stab)、[zimg](https://github.com/sekrit-twc/zimg)、[Kvazaar](https://github.com/ultravideo/kvazaar)。其具体版本、使用的许可和间接依赖尚未核实，配置行不是完整静态链接清单。
-
-公开二进制前，需向构建方取得完整材料或改用能从已知源码重建的版本。逐一核对两个程序与所链接库的源码、版权声明、许可兼容性、补丁、配置、构建和安装脚本以及适用的重新链接材料。验证构建后，按适用条款在下载处同时提供完整对应源码归档、校验值和获取说明。参阅 [FFmpeg 许可与分发说明](https://ffmpeg.org/legal.html)。
 
 ## 桌面运行时
 
@@ -84,11 +76,10 @@ libswresample   3.  9.100 /  3.  9.100
 
 ## npm 生产依赖
 
-按锁文件与已安装包核对 97 个实例，合并同名、同版本且声明相同的条目后共 94 项。[版权和许可原文合订本](licenses/runtime.txt) 按包名、版本列出；ffprobe 的正文单列于上文。仅用于构建、格式化或测试的工具不作为随包依赖列入。
+按锁文件与已安装包核对 96 个实例，合并同名、同版本且声明相同的条目后共 93 项。[版权和许可原文合订本](licenses/runtime.txt) 按包名、版本列出。仅用于构建、格式化或测试的工具不作为随包依赖列入。
 
 | 项目 | 版本 | 包声明许可 |
 | --- | --- | --- |
-| [@ffprobe-installer/darwin-arm64](https://www.npmjs.com/package/@ffprobe-installer/darwin-arm64/v/5.0.1) | 5.0.1 | LGPL-2.1 |
 | [@hono/node-server](https://github.com/honojs/node-server) | 2.1.13 | MIT |
 | [@modelcontextprotocol/sdk](https://github.com/modelcontextprotocol/typescript-sdk) | 1.32.2 | MIT |
 | [accepts](https://github.com/jshttp/accepts) | 2.0.0 | MIT |
@@ -185,4 +176,4 @@ libswresample   3.  9.100 /  3.  9.100
 
 ## 复查
 
-在 macOS arm64 执行 `npm ci` 并选择与候选相同的 FFmpeg 后，用 `node tools/notices.cjs --check` 离线核查，用 `node tools/notices.cjs` 重建清单、合订本和 Electron 声明。若二进制不同，需先重新核实并更新生成脚本中的来源和证据。校验通过只表示清单与输入相符，不表示已具备公开分发条件。
+维护者在 macOS arm64 执行 `npm ci`，用 `ACUT_FFMPEG` 和 `ACUT_FFPROBE` 指定上述原始输入的绝对路径，运行 `node tools/notices.cjs --check` 离线复核；不带参数则重建声明、npm 合订本和 Electron 许可。更换工具、编译选项或源码时须先重新核对和更新许可、指纹及配套源码。开发者本地修改后无需复用发行指纹。此检查不代替发布物核对或法律意见。

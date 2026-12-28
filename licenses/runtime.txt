@@ -1,9 +1,3 @@
-===== @ffprobe-installer/darwin-arm64@5.0.1 (LGPL-2.1) =====
-https://www.npmjs.com/package/@ffprobe-installer/darwin-arm64/v/5.0.1
-
-Package author: Honeyside. See LGPL-2.1.txt and THIRD_PARTY_NOTICES.md for ffprobe.
-
-
 ===== @hono/node-server@2.1.13 (MIT) =====
 https://github.com/honojs/node-server
 

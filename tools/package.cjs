@@ -1,8 +1,7 @@
-const { packager } = require('@electron/packager')
 const { execFileSync } = require('node:child_process'),
   path = require('node:path'),
   fs = require('node:fs')
-const { ffmpeg, digest } = require('../engine/media.cjs')
+const { ffmpeg, ffprobe, digest } = require('../engine/media.cjs')
 const { runtime, ignore } = require('./files.cjs')
 // Reuse only the exact runtime verified by the locked Electron package.
 function cachedRuntime(platform, arch) {
@@ -18,17 +17,66 @@ function cachedRuntime(platform, arch) {
     if (fs.existsSync(file) && digest(file) === checksum) return dir
   }
 }
-async function build() {
-  const version = require('./release.cjs').checkRelease()
-  if (!path.isAbsolute(ffmpeg)) throw Error('找不到 FFmpeg，请设置 ACUT_FFMPEG 为可执行文件的绝对路径')
+function archiveDir(version, override, published) {
+  const dir = override ?? `dist/${version}`
+  if (!/^dist(?:\/[A-Za-z0-9][A-Za-z0-9._-]*)+$/.test(dir))
+    throw Error('ACUT_DIST_DIR 需要 dist/ 下的空目录，例如 dist/1.0.6/release-1')
+  let part = '.'
+  for (const name of dir.split('/')) {
+    part = path.join(part, name)
+    const entry = fs.lstatSync(part, { throwIfNoEntry: false })
+    if (!entry) break
+    if (!entry.isDirectory()) throw Error(`归档路径不是目录或含有链接：${part}`)
+  }
+  if ((published || override !== undefined) && fs.existsSync(dir) && fs.readdirSync(dir).length)
+    throw Error(`拒绝覆盖已有归档：${dir}，请指定新的 ACUT_DIST_DIR`)
+  return dir
+}
+function stageMedia(tmp, published) {
+  const tools = { ffmpeg, ffprobe }
+  const binaries = []
+  for (const [name, source] of Object.entries(tools)) {
+    const dest = path.join(tmp, name)
+    fs.copyFileSync(fs.realpathSync(source), dest, fs.constants.COPYFILE_EXCL)
+    fs.chmodSync(dest, 0o755)
+    if (
+      !execFileSync('/usr/bin/lipo', ['-archs', dest], { encoding: 'utf8' })
+        .trim()
+        .split(/\s+/)
+        .includes('arm64')
+    )
+      throw Error(`${name} 不支持 Apple 芯片 arm64`)
+    binaries.push(dest)
+  }
+  const [encoder, probe] = binaries
+  if (published) {
+    // Check the exact staged bytes rather than a potentially different tool on PATH.
+    execFileSync(process.execPath, ['tools/notices.cjs', '--check'], {
+      stdio: 'inherit',
+      env: { ...process.env, ACUT_FFMPEG: encoder, ACUT_FFPROBE: probe },
+    })
+  } else console.warn('本地构建：未核对媒体工具来源和许可证；不能据此对外分发。')
+  for (const file of binaries) {
+    const name = path.basename(file)
+    const banner = execFileSync(file, ['-version'], { encoding: 'utf8', timeout: 10000 })
+    const version = banner.split(/\s+/)[2]
+    if (!banner.startsWith(`${name} version `) || !version) throw Error(`请核对 ${name} 可执行文件`)
+    console.log(`${name} ${version}`)
+  }
   for (const [flag, required] of [
     ['-filters', 'ass'],
     ['-encoders', 'libx264'],
   ]) {
-    const output = execFileSync(ffmpeg, ['-hide_banner', flag], { encoding: 'utf8' })
+    const output = execFileSync(encoder, ['-hide_banner', flag], { encoding: 'utf8', timeout: 10000 })
     if (!output.split('\n').some((line) => line.trim().split(/\s+/)[1] === required))
       throw Error(`FFmpeg 缺少 ${required}，请更换 ACUT_FFMPEG`)
   }
+  return binaries
+}
+async function build() {
+  const version = require('./release.cjs').checkRelease()
+  const published = process.env.ACUT_PUBLIC === '1'
+  const out = archiveDir(version, process.env.ACUT_DIST_DIR, published)
   for (const file of runtime) {
     if (!fs.lstatSync(file).isFile() || fs.realpathSync(file) !== path.resolve(file))
       throw Error(`构建文件不能是链接：${file}`)
@@ -38,26 +86,25 @@ async function build() {
     platform = 'darwin'
   const tmp = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'acut-package-'))
   try {
-    const binary = path.join(tmp, 'ffmpeg')
-    fs.copyFileSync(fs.realpathSync(ffmpeg), binary)
-    fs.chmodSync(binary, 0o755)
+    const binaries = stageMedia(tmp, published)
     const icon = path.join(tmp, 'Acut.icns'),
       set = path.join(tmp, 'Acut.iconset')
     fs.mkdirSync(set)
     execFileSync('swift', ['tools/icon.swift', set])
     execFileSync('iconutil', ['-c', 'icns', set, '-o', icon])
+    const { packager } = require('@electron/packager')
     const [dir] = await packager({
       dir: '.',
       electronZipDir: cachedRuntime(platform, arch),
-      out: path.join('dist', version),
+      out,
       name,
       arch,
       platform,
       icon,
-      overwrite: true,
+      overwrite: !published && process.env.ACUT_DIST_DIR === undefined,
       asar: false,
       appBundleId: 'studio.feifan.acut',
-      extraResource: [binary],
+      extraResource: binaries,
       ignore,
       extendInfo: {
         CFBundleDocumentTypes: [
@@ -67,12 +114,20 @@ async function build() {
     })
     const app = path.join(dir, 'Acut.app')
     const root = path.join(app, 'Contents/Resources/app')
+    for (const file of binaries) {
+      const destination = path.join(app, 'Contents/Resources', path.basename(file))
+      fs.accessSync(destination, fs.constants.X_OK)
+      if (!fs.lstatSync(destination).isFile() || digest(file) !== digest(destination))
+        throw Error(`应用内的 ${path.basename(file)} 与构建输入不符`)
+    }
+    if (fs.existsSync(path.join(root, 'node_modules/@ffprobe-installer/darwin-arm64')))
+      throw Error('包内仍包含旧版 ffprobe，请在干净目录重新 npm ci')
     for (const file of runtime) {
       if (digest(file) !== digest(path.join(root, file))) throw Error(`构建内容不匹配：${file}`)
     }
     const manifest = path.join(root, 'package.json')
     const metadata = JSON.parse(fs.readFileSync(manifest, 'utf8'))
-    metadata.publicRepository = process.env.ACUT_PUBLIC === '1'
+    metadata.publicRepository = published
     delete metadata.scripts
     delete metadata.devDependencies
     fs.writeFileSync(manifest, JSON.stringify(metadata, null, 2) + '\n')
@@ -93,7 +148,9 @@ async function build() {
       fs.rmSync(tmp, { recursive: true })
   }
 }
-build().catch((e) => {
-  console.error(e)
-  process.exitCode = 1
-})
+module.exports = { archiveDir }
+if (require.main === module)
+  build().catch((e) => {
+    console.error(e)
+    process.exitCode = 1
+  })

@@ -55,7 +55,7 @@
 
 ## 从源码运行和构建
 
-准备 Apple 芯片 Mac、**Node.js 24** 和 npm、带 Swift 的 Xcode 命令行工具，以及启用 `libass` 和 `libx264` 的 arm64 FFmpeg。Node.js 20 缺少必需的 `node:sqlite`。请将 FFmpeg 放入 `PATH`，或让 `ACUT_FFMPEG` 指向可执行文件的绝对路径。arm64 版 ffprobe 由 npm 安装。
+准备 Apple 芯片 Mac、**Node.js 24** 和 npm、带 Swift 的 Xcode 命令行工具，以及 arm64 的 `ffmpeg`（启用 `libass` 和 `libx264`）和 `ffprobe`。Node.js 20 缺少必需的 `node:sqlite`。将两个工具放入 `PATH`，或分别设置 `ACUT_FFMPEG`、`ACUT_FFPROBE` 为可执行文件的绝对路径。也可按[媒体工具构建说明](tools/media/README.md)自行编译。直接下载 Mac 应用则已自带这两个工具，无需另装。
 
 ```sh
 npm ci
@@ -78,4 +78,4 @@ npm run build:archive     # 仅在 dist/ 下构建，不替换已安装的应用
 
 ## 许可
 
-Acut 自研代码由 feifandiv 按 [MIT](LICENSE) 授权。该许可不覆盖第三方依赖、随包二进制或作者联系二维码。随包 FFmpeg 启用了 GPL，ffprobe 适用独立的 LGPL 条款。再分发前请查看[第三方声明](THIRD_PARTY_NOTICES.md)和[许可文本](licenses/)。[版本记录](CHANGELOG.md)。
+Acut 自研代码由 feifandiv 按 [MIT](LICENSE) 授权。该许可不覆盖第三方依赖、随包二进制或作者联系二维码。独立运行的 FFmpeg 和 ffprobe 均来自同一套启用 GPL 的构建。对应原始源码、构建与重新链接说明随 Mac 安装包在同一版本页提供，文件名为 `Acut-1.0.6-media-source.tar.gz`，不是 GitHub 自动生成的 Acut 源码包。再分发前请查看[第三方声明](THIRD_PARTY_NOTICES.md)和[许可文本](licenses/)。[版本记录](CHANGELOG.md)。

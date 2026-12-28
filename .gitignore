@@ -39,3 +39,7 @@ dist/
 coverage/
 test-results/
 playwright-report/
+/tools/media/upstream/
+/tools/media/output/
+*.tar.gz
+*.tar.xz
