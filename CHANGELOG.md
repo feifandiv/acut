@@ -1,6 +1,6 @@
 # 版本记录 · Changelog
 
-## 1.0.6 · 准备中 / Unreleased
+## [1.0.6](https://github.com/feifandiv/acut/releases/tag/v1.0.6) · 2026-12-28
 
 - 使用说明保留基础演示和四张步骤图，新增按需播放的 30 秒无声速览。两段演示不同时播放。
 - 增加项目主页、源码与公开反馈入口，未启用公开链接的构建仍可复制反馈或私下联系作者。
@@ -9,4 +9,4 @@
 
 The help page adds an optional silent 30-second walkthrough alongside the original tutorial and four stills. Public links are build-time options. The source includes bilingual guides, issue forms, security reporting instructions and third-party notices. The app bundles both media tools built together. Source builds now need both executables; npm no longer installs ffprobe.
 
-下载与版本状态以 [GitHub Releases](https://github.com/feifandiv/acut/releases) 为准。This entry does not indicate that a binary has been published.
+下载与版本状态以 [GitHub Releases](https://github.com/feifandiv/acut/releases) 为准。The Mac ZIP, corresponding media sources and SHA256SUMS are on the same release page.

@@ -4,7 +4,7 @@
 
 **只支持 Apple 芯片 Mac。** 给剪辑师或剪辑 AI 提意见时，不必在对话里反复描述「第几秒、画面的哪一块」。在 Acut 里暂停，圈出问题，再把原图、标记和意见一起交给对方。改完拿回来，逐条对照、确认或打回。无需连接 AI 也能审片，Acut 不会把成片还原成可编辑的剪辑时间线。
 
-![审片台：画面、时间线与右侧修改意见。示例界面，虚拟数据。](docs/preview.jpg)
+![审片台：画面、时间线与右侧修改意见。示例界面，虚拟数据。](https://raw.githubusercontent.com/feifandiv/acut/main/docs/preview.jpg)
 
 [基础操作 · 22 秒](desktop/demo/guide.mp4) · [完整流程速览 · 30 秒](desktop/demo/overview.mp4)　两段无声演示分别录制于 1.0.4 和 1.0.5，本文三张截图均为 1.0.6 实际界面，使用虚拟数据。软件界面为简体中文；打开「设置 → 使用说明」也可离线观看视频和四张步骤图。
 
@@ -26,7 +26,7 @@
 
 | 字幕逐句校对 | 修改前后对照 |
 | --- | --- |
-| ![字幕与对应画面，虚拟数据](docs/proof.jpg) | ![两版画面对照，虚拟数据](docs/compare.jpg) |
+| ![字幕与对应画面，虚拟数据](https://raw.githubusercontent.com/feifandiv/acut/main/docs/proof.jpg) | ![两版画面对照，虚拟数据](https://raw.githubusercontent.com/feifandiv/acut/main/docs/compare.jpg) |
 
 ## 连接剪辑 AI（可选）
 

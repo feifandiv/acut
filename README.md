@@ -4,7 +4,7 @@
 
 **A local video review desk for Apple silicon Macs.** Pause on a frame, draw over the problem and send an editor the exact shot and notes. When the next cut arrives, compare it with the marked original and decide what is resolved. Acut works without an AI connection; it does not turn a finished movie back into an editable timeline.
 
-![Acut review desk with a frame, timeline and review notes. Sample data.](docs/preview.jpg)
+![Acut review desk with a frame, timeline and review notes. Sample data.](https://raw.githubusercontent.com/feifandiv/acut/main/docs/preview.jpg)
 
 **Watch:** [First review · 22 seconds](desktop/demo/guide.mp4) · [Full workflow · 30 seconds](desktop/demo/overview.mp4). These silent demos were recorded in 1.0.4 and 1.0.5 respectively. The three screenshots show the 1.0.6 interface. All use sample data. The interface is in Simplified Chinese. In the app, open **设置 → 使用说明** for the videos and four stills.
 
@@ -26,7 +26,7 @@ Updates are manual. Back up your records and media, quit Acut, then replace the 
 
 | Subtitle proofreading | Comparing cuts |
 | --- | --- |
-| ![Transcript and selected frame, using sample data](docs/proof.jpg) | ![Comparison of two sample cuts](docs/compare.jpg) |
+| ![Transcript and selected frame, using sample data](https://raw.githubusercontent.com/feifandiv/acut/main/docs/proof.jpg) | ![Comparison of two sample cuts](https://raw.githubusercontent.com/feifandiv/acut/main/docs/compare.jpg) |
 
 ## Connect an editing AI (optional)
 
