@@ -48,6 +48,26 @@ async function test() {
   const $ = (s) => page.locator(s)
   const button = (a) => $(`[data-act="${a}"]:visible`).first()
   const click = (a) => button(a).click()
+  // The popover is shared. Read its text only while it belongs to this control,
+  // not to a previous hover or a button replaced by the initial desk render.
+  async function hoverHint(control) {
+    const until = Date.now() + 9000
+    do {
+      await page.mouse.move(1, 80)
+      await control.hover()
+      const text = await control.evaluate(async (el) => {
+        const hint = document.querySelector('#controlHint')
+        const end = performance.now() + 750
+        while (el.isConnected && performance.now() < end) {
+          if (el.getAttribute('aria-describedby') === hint.id && hint.matches(':popover-open'))
+            return hint.textContent
+          await new Promise((resolve) => requestAnimationFrame(resolve))
+        }
+      })
+      if (text) return text
+    } while (Date.now() < until)
+    throw Error('指定控件未显示悬浮提示：' + control)
+  }
   const ready = (rev) =>
     page.waitForFunction(
       (rev) =>
@@ -71,21 +91,15 @@ async function test() {
     await click('enter:0')
     await ready(1)
     assert.match(await $('#deskApproval').innerText(), /已通过/)
-    // Enter from outside the status after the desk replaces the library header.
-    await page.mouse.move(1, 1)
-    await $('#deskApproval .ok').hover()
-    await $('#controlHint').waitFor()
     const approval = await page.evaluate(() => deskDecision.approval)
-    assert((await $('#controlHint').textContent()).includes(approval.actor))
-    assert.match(await $('#controlHint').textContent(), /\d+:\d+/)
+    const by = await hoverHint($('#deskApproval .ok'))
+    assert(by.includes(approval.actor))
+    assert.match(by, /\d+:\d+/)
     assert.equal(await $('[data-act=reload]').count(), 1)
     assert.equal(await button('replace').innerText(), '导入修改后的成片')
     assert.equal(await $('#currentRev').count(), 0)
     assert(await button('report').isDisabled())
-    await button('report').hover()
-    await page.waitForFunction(() =>
-      document.querySelector('#controlHint').textContent.includes('保存一条后'),
-    )
+    assert.match(await hoverHint(button('report')), /保存一条后/)
     await click('tab:agent')
     assert.match(await $('#main').innerText(), /这条片子还没有批注/)
     assert.doesNotMatch(await $('#workspace').innerText(), /点击「新增」|暂停后在画面上标记/)
