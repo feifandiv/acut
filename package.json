@@ -1,0 +1,45 @@
+{
+  "name": "acut",
+  "productName": "Acut",
+  "version": "1.0.6",
+  "license": "MIT",
+  "author": "feifandiv",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/feifandiv/acut.git"
+  },
+  "homepage": "https://feifan-life.cn/acut.html",
+  "bugs": {
+    "url": "https://github.com/feifandiv/acut/issues"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "private": true,
+  "description": "本机审片台，让 AI 按帧改片",
+  "main": "desktop/main.cjs",
+  "bin": {
+    "acut": "cli.cjs",
+    "acut-mcp": "mcp.cjs"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "smoke": "node tools/smoke.cjs",
+    "build": "npm run build:archive",
+    "build:archive": "node tools/package.cjs",
+    "check:notices": "node tools/notices.cjs --check"
+  },
+  "dependencies": {
+    "@ffprobe-installer/darwin-arm64": "^5.0.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "lucide": "^0.468.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.4.0",
+    "electron": "^40.0.0",
+    "playwright": "^1.57.0",
+    "prettier": "^3.5.0"
+  }
+}

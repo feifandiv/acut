@@ -1,0 +1,183 @@
+.contactGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 35%);
+  gap: 2rem;
+  align-items: center;
+  max-width: 54rem;
+}
+.contactInfo {
+  display: grid;
+  justify-items: start;
+  gap: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.contactEmail {
+  font-size: 1.05rem;
+  color: var(--txt);
+  border: 1px solid var(--line);
+  background: var(--bar);
+  user-select: text;
+  white-space: normal;
+  text-align: left;
+  max-width: 100%;
+}
+.contactEmail svg {
+  color: var(--dim);
+}
+.contactSystem {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.contactSystem div {
+  user-select: text;
+}
+.contactInfo [role='status'],
+#fbStatus {
+  color: var(--accent);
+  min-height: 1.5em;
+  font-size: 0.9rem;
+}
+#prefsBody .contactCard {
+  background: var(--bar);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem;
+  display: grid;
+  cursor: zoom-in;
+  justify-items: center;
+  white-space: normal;
+  font-size: 0.9rem;
+  gap: 1rem;
+}
+.contactCard img,
+#zoom.contactZoom img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  background: white;
+  padding: 10px;
+  filter: none;
+  border-radius: 6px;
+}
+#zoom.contactZoom {
+  width: min(640px, 92vw, 76dvh);
+}
+#zoom.contactZoom img {
+  padding: 20px;
+}
+#content #feedbackForm fieldset {
+  display: flex;
+  gap: 1rem;
+  margin: 0 0 0.85rem;
+  border: 0;
+  padding: 0;
+}
+#feedbackForm legend {
+  float: left;
+  align-self: center;
+}
+#feedbackForm .fbTypes,
+.fbAlt,
+.fbActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+#content #feedbackForm .fbTypes label {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0;
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  background: var(--card);
+  cursor: pointer;
+}
+#feedbackForm .fbTypes label:has(input:checked) {
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: var(--tint);
+}
+#content #feedbackForm input[type='radio'] {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+#feedbackForm textarea {
+  display: block;
+  margin-top: 5px;
+  padding: 0.55rem 0.75rem;
+  width: 100%;
+  height: auto;
+  min-height: 4.5rem;
+  max-height: 25vh;
+  resize: vertical;
+}
+.fbShots {
+  margin: 0.7rem 0;
+}
+#fbImages:not(:empty) {
+  margin-top: 0.6rem;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.6rem;
+}
+#fbImages > div {
+  position: relative;
+}
+#fbImages button:first-child {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+#fbImages img {
+  display: block;
+  width: 100%;
+  height: 4rem;
+  object-fit: cover;
+}
+#fbImages button:last-child {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  background: var(--bar);
+  border: 1px solid var(--line);
+  color: var(--txt);
+  border-radius: 50%;
+}
+#fbImages button:last-child:hover {
+  color: var(--accent);
+}
+#feedbackForm .fbAlt {
+  font-size: 0.9rem;
+  color: var(--dim);
+}
+#feedbackForm .fbAlt button {
+  color: var(--accent);
+}
+.fbActions {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+@media (max-height: 760px) {
+  #modal:has(#feedbackForm) #content {
+    padding-block: 0.75rem;
+  }
+  #content #feedbackForm label,
+  #content #feedbackForm fieldset {
+    margin-bottom: 0.55rem;
+  }
+  #feedbackForm textarea {
+    height: 5rem;
+  }
+}

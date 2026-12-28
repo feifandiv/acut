@@ -1,0 +1,83 @@
+{
+  "name": "章节进度",
+  "version": "1.0",
+  "params": {
+    "height": {
+      "min": 2,
+      "max": 30,
+      "default": 6
+    },
+    "inset": {
+      "min": 0,
+      "max": 180,
+      "default": 40
+    }
+  },
+  "layers": [
+    {
+      "x": "inset",
+      "y": 32,
+      "w": [
+        "sub",
+        1920,
+        [
+          "mul",
+          "inset",
+          2
+        ]
+      ],
+      "h": "height",
+      "color": "#514D49"
+    },
+    {
+      "x": "inset",
+      "y": 32,
+      "w": [
+        "mul",
+        "time",
+        [
+          "sub",
+          1920,
+          [
+            "mul",
+            "inset",
+            2
+          ]
+        ]
+      ],
+      "h": "height",
+      "color": "#FF8C5B"
+    },
+    {
+      "x": [
+        "add",
+        [
+          "sub",
+          "inset",
+          3
+        ],
+        [
+          "mul",
+          "time",
+          [
+            "sub",
+            1920,
+            [
+              "mul",
+              "inset",
+              2
+            ]
+          ]
+        ]
+      ],
+      "y": 28,
+      "w": 6,
+      "h": [
+        "add",
+        "height",
+        8
+      ],
+      "color": "#FFF3DE"
+    }
+  ]
+}

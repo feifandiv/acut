@@ -1,0 +1,66 @@
+#modal:has(.handoffSummary) {
+  width: min(650px, 94vw);
+}
+.handoffSummary {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.handoffSummary h3 {
+  margin: 0;
+}
+.handoffPrimary,
+.handoffSecondary,
+#reportStatus {
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.handoffPrimary span,
+.handoffSecondary #reportStatus {
+  flex: 1 1 15rem;
+}
+#handoffFeedback {
+  margin: 0.5rem 0;
+}
+#handoffFeedback:empty {
+  margin: 0;
+}
+#handoffDetails,
+.reportDetail {
+  color: var(--dim);
+  margin-top: 0.75rem;
+  font-size: max(10px, 0.86rem);
+}
+#handoffDetails summary,
+.reportDetail summary {
+  cursor: pointer;
+  width: fit-content;
+  margin-bottom: 0.4rem;
+}
+#handoffDetails textarea {
+  width: 100%;
+  margin: 0.5rem 0;
+}
+#handoffDetails ol {
+  padding-left: 1.5rem;
+}
+.handoffSecondary {
+  border-top: 1px solid var(--line);
+  padding-top: 0.8rem;
+  margin-top: 0.8rem;
+}
+#reportStatus {
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+  font-size: max(10px, 0.93rem);
+  scroll-margin-top: 6rem;
+  line-height: 1.6;
+}
+#reportStatus span {
+  min-width: 0;
+  user-select: text;
+}
+#reportStatus button {
+  flex-shrink: 0;
+}

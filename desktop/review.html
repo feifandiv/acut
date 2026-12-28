@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file:; media-src 'self' file:; object-src 'none'; base-uri 'none'"
+    />
+    <title>Acut · 审片工作台</title>
+    <link rel="stylesheet" href="review.css" />
+    <link rel="stylesheet" href="library.css" />
+    <link rel="stylesheet" href="desk104.css" />
+    <link rel="stylesheet" href="settings104.css" />
+    <link rel="stylesheet" href="cache.css" />
+    <link rel="stylesheet" href="feedback.css" />
+    <link rel="stylesheet" href="handoff.css" />
+  </head>
+  <body>
+    <header id="head"></header>
+    <div id="workspace">
+      <main id="main"></main>
+      <aside id="side"></aside>
+    </div>
+    <section id="settingsPage" hidden>
+      <aside>
+        <button data-act="backSettings"><i data-lucide="arrow-left"></i>返回</button>
+        <h1>设置中心</h1>
+        <input type="search" id="prefSearch" placeholder="搜索设置…" aria-label="搜索设置" />
+        <div id="categories"></div>
+      </aside>
+      <div id="prefsContent">
+        <div id="crumb"></div>
+        <div id="prefsBody"></div>
+      </div>
+    </section>
+    <div id="controlHint" role="tooltip" popover="manual"></div>
+    <dialog id="modal">
+      <div class="between modalhead">
+        <h2 id="mtitle"></h2>
+        <button class="icon" data-act="close" aria-label="关闭" id="mx"></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <dialog id="zoom">
+      <div class="between modalhead">
+        <h3>画面详情</h3>
+        <button class="icon" data-act="unzoom" aria-label="收起" id="zx"></button>
+      </div>
+      <img alt="放大画面" />
+    </dialog>
+    <div id="opening" role="status" hidden></div>
+    <div id="toast" role="status" hidden></div>
+
+    <dialog id="wait">
+      <div id="message"></div>
+      <small id="progress"></small>
+    </dialog>
+    <script src="../node_modules/lucide/dist/umd/lucide.min.js"></script>
+    <script src="releases.js"></script>
+    <script src="settings.js"></script>
+    <script src="review-hints.js"></script>
+    <script src="review-actions.js"></script>
+    <script src="viewer.js"></script>
+    <script src="captions.js"></script>
+    <script src="compare.js"></script>
+    <script src="library.js"></script>
+    <script src="report.js"></script>
+    <script src="cache.js"></script>
+    <script src="feedback.js"></script>
+    <script src="handoff.js"></script>
+    <script src="review.js"></script>
+  </body>
+</html>

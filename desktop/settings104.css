@@ -1,0 +1,131 @@
+#settingsPage aside {
+  padding: 16px;
+}
+#settingsPage aside h1 {
+  margin: 10px 0;
+}
+#categories h3 {
+  margin: 14px 7px 4px;
+}
+#categories button {
+  padding-block: 6px;
+}
+#prefsBody .prefsLinks {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 18px 0;
+  gap: 10px;
+}
+#pref-textSize {
+  margin-top: 30px;
+}
+#pref-textSize label {
+  justify-content: center;
+}
+#connections {
+  grid-template-columns: minmax(0, 1fr);
+}
+#connections article {
+  border-color: var(--line);
+  min-width: 0;
+}
+#connections .advancedCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+#connections #pref-connection {
+  padding: 24px;
+  border-radius: 12px;
+}
+#connections #pref-connection p {
+  max-width: 46rem;
+  line-height: 1.75;
+}
+#connections #pref-connection button {
+  width: fit-content;
+  margin-top: 6px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 1rem;
+}
+#connectionCopy:empty {
+  display: none;
+}
+#connections summary,
+.pastUpdates summary {
+  cursor: pointer;
+  padding-block: 8px;
+  color: var(--dim);
+}
+.pastUpdates {
+  padding: 14px 0;
+}
+#prefsBody #pref-guide p {
+  color: var(--txt);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 0.8rem;
+}
+#pref-guide .guideBar {
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding: 18px 0 12px;
+  margin-top: 22px;
+}
+#guideMovie,
+#overviewMovie,
+#overviewPoster,
+#guideSteps img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #10100f;
+}
+#overviewMovie,
+#overviewPoster {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  max-height: calc(100vh - 230px);
+}
+#pref-overview .guideBar {
+  gap: 12px;
+}
+.overviewTopics,
+#overviewStatus:not(:empty) {
+  margin: 10px 0 5px;
+  line-height: 1.6;
+}
+.issueLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.issueLinks [role='status']:empty,
+#pref-project [role='status']:empty {
+  display: none;
+}
+#guideSteps figure {
+  margin: 0 0 24px;
+}
+#guideSteps figcaption {
+  padding-top: 8px;
+  font-size: 1rem;
+}
+@media (max-height: 745px) {
+  #settingsPage aside {
+    padding-block: 10px;
+  }
+  #categories h3 {
+    margin-block: 9px 3px;
+  }
+  #categories button {
+    padding-block: 5px;
+  }
+  #prefsBody {
+    padding-block: 22px;
+  }
+}

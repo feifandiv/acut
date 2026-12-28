@@ -1,0 +1,50 @@
+name: 遇到问题 · Bug report
+description: 描述可复现的使用问题。Report a reproducible problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这是公开页面。** 请用虚拟资料复现，遮挡真实片名、路径、头像和联系方式。不要上传工程、交接清单或未脱敏日志。安全问题请私下发至 feifan8@agent.qq.com。
+
+        This is public. Use sample data. Hide real titles, paths, avatars and contact details. Never attach private records or raw logs. Report security concerns privately by email.
+  - type: input
+    id: acut-version
+    attributes:
+      label: Acut 版本 / Version
+      placeholder: 1.0.6
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS 版本 / macOS version
+      placeholder: 26.5.1
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 从导入、打开记录或 AI 交审开始，逐步说明操作。List the actions in order.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果 / Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果 / Expected result
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私检查 / Privacy check
+      options:
+        - label: 已检查文字及附件，未包含私人信息。I removed private data from the text and attachments.
+          required: true

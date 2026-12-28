@@ -1,0 +1,5 @@
+* text=auto eol=lf
+licenses/** -text -whitespace
+*.mp4 binary
+*.jpg binary
+*.png binary

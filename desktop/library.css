@@ -1,0 +1,158 @@
+/* Search is independent of ordering and does not replace the list during input. */
+.library main {
+  padding-block-start: 1.8rem;
+}
+#shelfTools {
+  margin-top: 1.15rem;
+}
+.shelfSearch,
+.shelfViews {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--bar);
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  padding: 0.18rem;
+}
+.shelfSearch {
+  width: min(42%, 28rem);
+  color: var(--dim);
+  padding-inline-start: 0.8rem;
+}
+.shelfSearch:focus-within {
+  border-color: var(--accent);
+}
+#shelfQuery {
+  min-width: 0;
+  flex: 1;
+  padding: 0.38rem 0;
+  outline: none;
+}
+#shelfQuery::-webkit-search-cancel-button {
+  display: none;
+}
+#shelfClear {
+  padding: 0.45rem;
+  min-height: 0;
+}
+.shelfViews button {
+  padding: 0.4rem 1.1rem;
+  color: var(--dim);
+}
+.shelfViews [aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--tint);
+}
+#shelfIntro {
+  padding: 0.6rem 1.25rem 1rem;
+  margin-block-start: 1.1rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--line);
+  background: var(--bar);
+}
+#shelfIntro h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+#shelfIntro ol {
+  list-style: none;
+  counter-reset: intro;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding: 0;
+  margin: 0.6rem 0 1rem;
+}
+#shelfIntro li {
+  counter-increment: intro;
+  padding-inline-start: 2.3rem;
+  position: relative;
+}
+#shelfIntro li::before {
+  content: counter(intro);
+  position: absolute;
+  inset-inline-start: 0;
+  width: 1.7rem;
+  line-height: 1.7rem;
+  font-size: 0.93rem;
+  text-align: center;
+  color: var(--accent);
+  background: var(--tint);
+  border-radius: 50%;
+}
+#shelfIntro p {
+  color: var(--dim);
+  font-size: 0.93rem;
+  margin-top: 0.25rem;
+}
+#shelfEmpty,
+#shelfStartHelp {
+  color: var(--dim);
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+#shelfEmpty {
+  margin-top: 5rem;
+}
+.library .startEmpty {
+  padding-top: 7vh;
+}
+.library #projects {
+  margin-top: 1rem;
+}
+.library .projectEntry {
+  padding-block: 1rem;
+}
+.library .entryRow {
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 19%) minmax(12rem, 18%) 12.5rem;
+  gap: 1rem;
+}
+.library .projectTitle:disabled {
+  color: var(--txt);
+  opacity: 1;
+}
+.library .projectCounts .status {
+  white-space: normal;
+}
+.library .projectCounts .status::before {
+  flex-shrink: 0;
+}
+.library .recordPath button {
+  padding-inline: 0;
+  color: var(--accent);
+}
+.library .problem {
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+.library .history h3 {
+  margin: 0.4rem 0.7rem;
+}
+.library .autoSaves > small {
+  display: block;
+  user-select: text;
+  overflow-wrap: anywhere;
+  padding-block: 0.5rem;
+}
+.library .revisionEntry button:first-child {
+  grid-template-columns: 6rem 5rem 12rem minmax(0, 1fr) 5rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.library .history .roundRow {
+  grid-template-columns: 5.5rem 5.5rem minmax(0, 1fr) minmax(14rem, 34%) 5rem;
+}
+.library .history .roundRow span,
+.library .revisionEntry button span {
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+#moves > .between {
+  flex-wrap: wrap;
+}
+#moveStatus {
+  flex: 1 1 18rem;
+}
